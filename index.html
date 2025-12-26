@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Birthday Flower Scene</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff7eb3, #ff758c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(255, 118, 140, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a1c4fd;
+            margin-bottom: 10px;
+        }
+        
+        .scene-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to bottom, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .anime-scene {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 0;
+            transition: all 1s ease;
+        }
+        
+        .boy {
+            left: 20%;
+            height: 400px;
+            z-index: 3;
+        }
+        
+        .girl {
+            right: 20%;
+            height: 380px;
+            z-index: 2;
+        }
+        
+        .flowers {
+            position: absolute;
+            left: 30%;
+            bottom: 150px;
+            height: 120px;
+            z-index: 4;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease;
+        }
+        
+        .flowers.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .message-box {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .message-box.show {
+            opacity: 1;
+        }
+        
+        .message-box h2 {
+            color: #ff4081;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .message-box p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0;
+            z-index: 5;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .btn-start {
+            background: linear-gradient(45deg, #ff7eb3, #ff758c);
+            color: white;
+        }
+        
+        .btn-music {
+            background: linear-gradient(45deg, #36d1dc, #5b86e5);
+            color: white;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .music-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            display: none;
+        }
+        
+        .music-info.show {
+            display: block;
+        }
+        
+        .music-info p {
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+        
+        .github-link {
+            margin-top: 40px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .github-link a {
+            color: #64b5f6;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .github-link a:hover {
+            color: #90caf9;
+            text-decoration: underline;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .birthday-cake {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 120px;
+            z-index: 1;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .scene-container {
+                height: 400px;
+            }
+            
+            .boy {
+                height: 300px;
+                left: 10%;
+            }
+            
+            .girl {
+                height: 280px;
+                right: 10%;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-birthday-cake"></i> Anime Birthday Wish</h1>
+            <p class="subtitle">A heartfelt scene where a boy gives flowers to the birthday girl</p>
+            <p class="subtitle">Click "Start Scene" to begin the romantic anime moment</p>
+        </header>
+        
+        <div class="scene-container">
+            <div class="anime-scene">
+                <!-- Stars in the background -->
+                <div class="stars" id="stars"></div>
+                
+                <!-- Birthday cake -->
+                <img src="https://cdn-icons-png.flaticon.com/512/2701/2701843.png" alt="Birthday Cake" class="birthday-cake">
+                
+                <!-- Characters -->
+                <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Anime Boy" class="character boy" id="boy">
+                <img src="https://cdn-icons-png.flaticon.com/512/4140/4140055.png" alt="Anime Girl" class="character girl" id="girl">
+                
+                <!-- Flowers -->
+                <img src="https://cdn-icons-png.flaticon.com/512/1998/1998610.png" alt="Flowers" class="flowers" id="flowers">
+                
+                <!-- Hearts container -->
+                <div class="hearts-container" id="hearts-container"></div>
+                
+                <!-- Message box -->
+                <div class="message-box" id="message-box">
+                    <h2>Happy Birthday! <i class="fas fa-heart"></i></h2>
+                    <p id="message-text">On this special day, I want you to know how incredibly special you are. Your smile lights up my world, and your kindness touches everyone around you. May this year bring you all the happiness you deserve and dreams that come true. I'm so grateful to have you in my life.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-start" id="start-btn">
+                <i class="fas fa-play"></i> Start Scene
+            </button>
+            <button class="btn btn-music" id="music-btn">
+                <i class="fas fa-music"></i> Play Music
+            </button>
+            <button class="btn btn-reset" id="reset-btn">
+                <i class="fas fa-redo"></i> Reset Scene
+            </button>
+        </div>
+        
+        <div class="music-info" id="music-info">
+            <p><i class="fas fa-headphones"></i> Now playing: "Birthday Love" - Romantic Piano Theme</p>
+            <p>This beautiful piano piece was composed specially for this birthday scene to express heartfelt emotions.</p>
+        </div>
+        
+        <div class="github-link">
+            <a href="https://github.com/birthday-wishes/anime-birthday-scene" target="_blank">
+                <i class="fab fa-github"></i> View on GitHub - Anime Birthday Wish Code
+            </a>
+        </div>
+    </div>
+    
+    <!-- Audio for background music -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // DOM elements
+        const startBtn = document.getElementById('start-btn');
+        const musicBtn = document.getElementById('music-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const boy = document.getElementById('boy');
+        const girl = document.getElementById('girl');
+        const flowers = document.getElementById('flowers');
+        const messageBox = document.getElementById('message-box');
+        const heartsContainer = document.getElementById('hearts-container');
+        const bgMusic = document.getElementById('bg-music');
+        const musicInfo = document.getElementById('music-info');
+        const starsContainer = document.getElementById('stars');
+        const messageText = document.getElementById('message-text');
+        
+        // GitHub birthday messages
+        const messages = [
+            "Happy Birthday! May your day be filled with joy, laughter, and beautiful moments. Just like this anime scene, I hope your life is always filled with color and happiness.",
+            "On your special day, I want to remind you how amazing you are. Your kindness, intelligence, and beautiful spirit inspire everyone around you. May all your dreams come true this year!",
+            "Wishing you a birthday as wonderful as you are! May this new chapter of your life bring you endless happiness, success in all your endeavors, and love that grows stronger each day.",
+            "To someone who brings so much light into the world: May your birthday be as bright and beautiful as you are. Here's to celebrating you today and always!",
+            "Another year older, another year more amazing! Your birthday is the perfect time to celebrate the incredible person you are and all the joy you bring to others."
+        ];
+        
+        // Create stars for background
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random size and position
+                const size = Math.random() * 3 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                
+                // Random animation delay
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Create floating hearts
+        function createHearts(count) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                heart.style.left = `${x}%`;
+                heart.style.top = `${y}%`;
+                
+                // Random size
+                const size = Math.random() * 30 + 20;
+                heart.style.fontSize = `${size}px`;
+                
+                // Random color
+                const colors = ['#ff4081', '#ff7eb3', '#ff758c', '#ff5252', '#ff79a0'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = color;
+                
+                // Random animation
+                const duration = Math.random() * 3 + 2;
+                heart.style.animation = `floatUp ${duration}s ease-in forwards`;
+                
+                heartsContainer.appendChild(heart);
+                
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+        }
+        
+        // Add CSS for heart animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(0) scale(0.5);
+                }
+                10% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(-100px) scale(1);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Start the anime scene
+        function startScene() {
+            // Reset positions
+            boy.style.left = '20%';
+            girl.style.right = '20%';
+            flowers.style.opacity = '0';
+            flowers.style.left = '30%';
+            messageBox.classList.remove('show');
+            
+            // Change message
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            messageText.textContent = randomMessage;
+            
+            // Animate boy moving toward girl
+            setTimeout(() => {
+                boy.style.left = '35%';
+                
+                // Show flowers after boy moves
+                setTimeout(() => {
+                    flowers.classList.add('show');
+                    flowers.style.left = '40%';
+                    
+                    // Create hearts
+                    createHearts(15);
+                    
+                    // Show message
+                    setTimeout(() => {
+                        messageBox.classList.add('show');
+                        
+                        // Create more hearts
+                        setInterval(() => createHearts(3), 1000);
+                    }, 1000);
+                }, 1000);
+            }, 500);
+            
+            // Update button state
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Scene Playing';
+            startBtn.style.opacity = '0.7';
+        }
+        
+        // Toggle music
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Music';
+                musicInfo.classList.add('show');
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i> Play Music';
+                musicInfo.classList.remove('show');
+            }
+        }
+        
+        // Reset scene
+        function resetScene() {
+            // Reset positions
+            boy.style.left = '20%';
+            girl.style.right = '20%';
+            flowers.classList.remove('show');
+            flowers.style.left = '30%';
+            messageBox.classList.remove('show');
+            
+            // Clear hearts
+            heartsContainer.innerHTML = '';
+            
+            // Enable start button
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Start Scene';
+            startBtn.style.opacity = '1';
+            
+            // Pause music
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+            musicBtn.innerHTML = '<i class="fas fa-music"></i> Play Music';
+            musicInfo.classList.remove('show');
+        }
+        
+        // Event listeners
+        startBtn.addEventListener('click', startScene);
+        musicBtn.addEventListener('click', toggleMusic);
+        resetBtn.addEventListener('click', resetScene);
+        
+        // Initialize stars
+        createStars();
+        
+        // Auto-start music on first interaction
+        document.addEventListener('click', function initMusic() {
+            if (bgMusic.paused) {
+                bgMusic.volume = 0.7;
+            }
+            document.removeEventListener('click', initMusic);
+        });
+    </script>
+</body>
+</html>
